@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Zorro y las Ovejas | Ingeniería de Sistemas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tierra: #8B4513;
+            --terracota: #D2691E;
+            --dorado: #DAA520;
+            --ocre: #CD853F;
+            --azul-noche: #1a1a2e;
+            --gris-pizarra: #2F4F4F;
+            --crema: #F5DEB3;
+            --blanco-hueso: #FAF0E6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--blanco-hueso) 0%, var(--crema) 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--azul-noche) 0%, var(--gris-pizarra) 100%);
+            color: var(--blanco-hueso);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0,15 Q25,5 50,15 T100,15" fill="none" stroke="%23DAA520" stroke-width="0.5" opacity="0.3"/></svg>');
+            background-size: 100px 20px;
+            opacity: 0.3;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dorado);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        header .subtitulo {
+            font-size: 1.2rem;
+            color: var(--crema);
+            font-style: italic;
+        }
+
+        header .mencion {
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--terracota);
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav {
+            background: var(--tierra);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            background: var(--dorado);
+            color: var(--azul-noche);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--tierra);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--dorado);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--terracota);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .video-container {
+            background: var(--azul-noche);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 3px solid var(--dorado);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--terracota);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: var(--tierra);
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--tierra), var(--terracota));
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: var(--blanco-hueso);
+        }
+
+        tr:hover {
+            background: var(--crema);
+        }
+
+        .diagrama-box {
+            background: white;
+            border: 3px solid var(--gris-pizarra);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .diagrama-box::before {
+            content: 'DIAGRAMA DE PROCESO';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--dorado);
+            color: var(--azul-noche);
+            padding: 0.3rem 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .storyboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .storyboard-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--ocre);
+        }
+
+        .storyboard-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--gris-pizarra);
+        }
+
+        .storyboard-item .numero {
+            background: var(--terracota);
+            color: white;
+            padding: 0.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .storyboard-item .descripcion {
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .prompt-box {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 5px solid var(--dorado);
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .prompt-box strong {
+            color: var(--dorado);
+        }
+
+        .comparacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparacion-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparacion-item.error {
+            border: 2px solid #dc3545;
+        }
+
+        .comparacion-item.mejorado {
+            border: 2px solid #28a745;
+        }
+
+        footer {
+            background: var(--azul-noche);
+            color: var(--crema);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 5px solid var(--dorado);
+        }
+
+        footer h3 {
+            color: var(--dorado);
+            margin-bottom: 1rem;
+        }
+
+        .creditos {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .comparacion {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--terracota), var(--dorado));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 1rem 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .storyboard-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>De Cómo el Zorro Aprendió a Comer Ovejas</h1>
+        <p class="subtitulo">Del Relato Andino a la Ingeniería de Sistemas</p>
+        <div class="mencion">MENCIÓN: INGENIERÍA DE SISTEMAS</div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#guion">Guion</a></li>
+            <li><a href="#camino-heroe">Camino del Héroe</a></li>
+            <li><a href="#analisis">Análisis de Sistemas</a></li>
+            <li><a href="#storyboard">Storyboard</a></li>
+            <li><a href="#ia">Evidencia IA</a></li>
+            <li><a href="#creditos">Créditos</a></li>
+        </ul>
+    </nav>
+
+    <section id="video">
+        <h2>Video del Proyecto</h2>
+        <div class="video-container">
+            <div class="video-wrapper">
+                <video controls poster="poster.jpg">
+                    <source src="video.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+            <p style="text-align: center; margin-top: 1rem; color: var(--crema);">
+                Duración: 2 minutos | Formato: MP4 Full HD
+            </p>
+        </div>
+    </section>
+
+    <section id="guion">
+        <h2>Guion del Video</h2>
+        
+        <div class="cards-container">
+            <div class="card">
+                <h3>Parte A: Relato Original (1:15)</h3>
+                <p><strong>Contexto:</strong> Cerros de Turco, Oruro. Época tradicional sin tecnología.</p>
+                <p><strong>Narración:</strong> "En los antiguos cerros de Turco, el zorro solo comía pajaritos. Un día, encontró a una abuelita pastoreando. 'Jovencito', le dijo ella, 'anda a traerme aquellas ovejas'. El zorro dejó su bolsa de pájaros como garantía. 'No la mires', advirtió. Pero la curiosidad venció a la abuelita. Al abrir la bolsa, los pájaros volaron. Para cubrir su error, la llenó de espinas. Cuando el zorro volvió, cargó la bolsa sintiendo los pinchazos. '¡Atatay!', gritó al ver el engaño. Subió al cielo a quejarse con Dios. Y Dios le dijo: 'Ya no negocies. Desde hoy, las ovejas serán tu alimento'."</p>
+            </div>
+
+            <div class="card">
+                <h3>Parte B: Ingeniería de Sistemas (0:35)</h3>
+                <p><strong>Reinterpretación:</strong> Análisis del fallo del sistema de intercambio.</p>
+                <p><strong>Narración:</strong> "¿Qué falló en este sistema? El protocolo de intercambio no tenía validación de integridad. La abuelita corrompió los datos de entrada y el zorro no verificó el 'hash' de la bolsa antes de procesarla. En Ingeniería de Sistemas, esto es una vulnerabilidad crítica. Hoy, no dependemos de la confianza ciega. Implementaríamos firmas digitales y auditoría en tiempo real. Si el sello de la bolsa se rompe, la transacción se cancela. Pasamos del engaño a la verificación automática."</p>
+            </div>
+
+            <div class="card">
+                <h3>Parte C: Cierre (0:10)</h3>
+                <p><strong>Conclusión:</strong> "Un sistema sin validación está destinado a fallar. Del mito a la lógica."</p>
+                <p><strong>Créditos:</strong> Relato de María Josefa Loza (90 años). Oruro, Turco, 2001.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="camino-heroe">
+        <h2>Camino del Héroe</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Descripción en el Relato</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Mundo ordinario</strong></td>
+                    <td>El zorro vive en los cerros alimentándose difícilmente de pájaros silvestres.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Llamado</strong></td>
+                    <td>Encuentra a la abuelita y su rebaño de ovejas; surge la necesidad de conseguir mejor alimento.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Duda</strong></td>
+                    <td>¿Cómo acceder a las ovejas que están custodiadas?</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Mentor o ayuda</strong></td>
+                    <td>Su propia astucia y la propuesta de trueque (pájaros por acceso).</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Cruce del umbral</strong></td>
+                    <td>Acepta el trato y deja su bolsa (sus activos) bajo la custodia de la abuelita.</td>
+                </tr>
+                <tr>
+                    <td><strong>6. Pruebas</strong></td>
+                    <td>Camina hacia el rebaño, confiando en que su garantía será respetada.</td>
+                </tr>
+                <tr>
+                    <td><strong>7. Gran desafío</strong></td>
+                    <td>Regresa, carga la bolsa y descubre que ha sido corrompida con espinas (el engaño).</td>
+                </tr>
+                <tr>
+                    <td><strong>8. Recompensa</strong></td>
+                    <td>No obtiene las ovejas, pero obtiene acceso a la máxima autoridad (Dios) para quejarse.</td>
+                </tr>
+                <tr>
+                    <td><strong>9. Regreso</strong></td>
+                    <td>Dios escucha su queja y le devuelve al mundo terrenal con una nueva directriz.</td>
+                </tr>
+                <tr>
+                    <td><strong>10. Transformación</strong></td>
+                    <td>El zorro deja de ser un recolector que negocia para convertirse en un depredador directo. El sistema cambió.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="analisis">
+        <h2>Análisis de Ingeniería de Sistemas</h2>
+        
+        <h3>Lista de Actores y Funciones</h3>
+        <div class="cards-container">
+            <div class="card">
+                <h3>El Zorro</h3>
+                <p><strong>Función:</strong> Cliente/Usuario que solicita acceso a un recurso (ovejas) ofreciendo un token de autenticación (bolsa con pájaros).</p>
+            </div>
+            <div class="card">
+                <h3>La Abuelita</h3>
+                <p><strong>Función:</strong> Servidor/Administrador que custodia el recurso. Valida (o corrompe) el token.</p>
+            </div>
+            <div class="card">
+                <h3>La Bolsa</h3>
+                <p><strong>Función:</strong> Paquete de Datos / Token. Medio físico de transmisión de la información.</p>
+            </div>
+            <div class="card">
+                <h3>Los Pájaros</h3>
+                <p><strong>Función:</strong> Datos Válidos / Payload. Información correcta que garantiza el acceso.</p>
+            </div>
+            <div class="card">
+                <h3>Las Espinas</h3>
+                <p><strong>Función:</strong> Datos Corruptos / Malware. Información alterada por el administrador.</p>
+            </div>
+            <div class="card">
+                <h3>Dios</h3>
+                <p><strong>Función:</strong> Root / SysAdmin. Autoridad máxima que detecta el fallo y aplica un patch al sistema.</p>
+            </div>
+        </div>
+
+        <h3>Modelo IPO (Entrada - Proceso - Salida)</h3>
+        <div class="card">
+            <h3>Entrada (Input)</h3>
+            <p>Zorro con bolsa de pájaros + Solicitud de acceso al corral</p>
+        </div>
+        <div class="card">
+            <h3>Proceso (Process)</h3>
+            <ol>
+                <li>Handshake inicial (Negociación)</li>
+                <li>Zorro envía el Token (deja la bolsa)</li>
+                <li>Admin (Abuelita) rompe el protocolo de integridad (abre la bolsa)</li>
+                <li>Corrupción del Token (pájaros salen, entran espinas)</li>
+                <li>Zorro recibe el Token corrupto y ejecuta la acción de carga (siente los pinchazos)</li>
+            </ol>
+        </div>
+        <div class="card">
+            <h3>Salida (Output)</h3>
+            <p>Error fatal (Zorro herido). Escalamiento al SysAdmin (Dios). Reconfiguración del sistema (Zorro depredador).</p>
+        </div>
+
+        <h3>Diagrama del Proceso</h3>
+        <div class="diagrama-box" style="display: flex; justify-content: center; align-items: center; padding: 3rem 2rem;">
+            <img src="img/diagrama.png" alt="Diagrama de flujo del proceso de intercambio entre el zorro y la abuelita" style="max-width: 100%; height: auto; max-height: 700px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.15);">
+        </div>
+        <p style="text-align: center; margin-top: 1rem; font-style: italic; color: var(--tierra);">
+            Diagrama de flujo que modela el proceso de intercambio, la vulnerabilidad de integridad y la reconfiguración final del sistema.
+        </p>
+
+        <h3>Problema Identificado y Propuesta de Mejora</h3>
+        <div class="comparacion">
+            <div class="comparacion-item error">
+                <h3>Problema</h3>
+                <p>El protocolo de intercambio carecía de <strong>validación de integridad de datos</strong>. El cliente (zorro) confió ciegamente en que el contenedor (bolsa) no sería alterado durante la transmisión, resultando en un "ataque de intermediario" o corrupción de datos por parte del administrador.</p>
+            </div>
+            <div class="comparacion-item mejorado">
+                <h3>Propuesta (Escenario Actual)</h3>
+                <p>Implementar un <strong>Protocolo de Intercambio con Firma Digital (Hashing SHA-256)</strong>. La bolsa tendría un "sello criptográfico". Si la abuelita la abre, el sello se rompe. Al volver, el zorro escanearía el sello; al ver que no coincide, el sistema rechazaría la transacción automáticamente y alertaría al SysAdmin sin daño físico.</p>
+            </div>
+        </div>
+    </section>
+
+        <section id="storyboard">
+        <h2>Storyboard (8 Escenas)</h2>
+        <div class="storyboard-grid">
+            <div class="storyboard-item">
+                <img src="img/escena1.jpg" alt="Cerro áridos de Oruro al atardecer">
+                <div class="numero">Escena 1 - Plano General</div>
+                <div class="descripcion"><strong>Accion:</strong> Cerros aridos de Oruro, atardecer. El zorro camina buscando pajaritos.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena2.jpg" alt="Abuelita pastora y zorro andino">
+                <div class="numero">Escena 2 - Plano Medio</div>
+                <div class="descripcion"><strong>Accion:</strong> La abuelita con aguayo pastorea ovejas. El zorro se acerca.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena3.jpg" alt="Bolsa de tela rustica en el suelo">
+                <div class="numero">Escena 3 - Plano Detalle</div>
+                <div class="descripcion"><strong>Accion:</strong> El zorro deja su bolsa de tela rustica como garantia.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena4.jpg" alt="Abuelita abre la bolsa y pajaros vuelan">
+                <div class="numero">Escena 4 - Plano Medio</div>
+                <div class="descripcion"><strong>Accion:</strong> La abuelita abre la bolsa por curiosidad. Los pajaros escapan.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena5.jpg" alt="Manos metiendo espinas en la bolsa">
+                <div class="numero">Escena 5 - Plano Detalle</div>
+                <div class="descripcion"><strong>Accion:</strong> La abuelita llena la bolsa con espinas para cubrir su error.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena6.jpg" alt="Zorro con dolor por las espinas">
+                <div class="numero">Escena 6 - Plano Medio</div>
+                <div class="descripcion"><strong>Accion:</strong> El zorro carga la bolsa y siente los pinchazos. Grita atatay.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena7.jpg" alt="Zorro mirando al cielo nocturno">
+                <div class="numero">Escena 7 - Transicion</div>
+                <div class="descripcion"><strong>Accion:</strong> El zorro mira al cielo y se queja con Dios. Transicion a sistemas.</div>
+            </div>
+            <div class="storyboard-item">
+                <img src="img/escena8.jpg" alt="Diagrama de flujo de validacion">
+                <div class="numero">Escena 8 - Grafico</div>
+                <div class="descripcion"><strong>Accion:</strong> Diagrama de flujo con la propuesta de Validacion de Integridad.</div>
+            </div>
+        </div>
+    </section>
+
+        <section id="ia">
+        <h2>Evidencia de Uso de Inteligencia Artificial</h2>
+        
+        <h3>Proceso de Prompt Engineering</h3>
+        
+        <div class="prompt-box">
+            <strong>PASO 1: Prompt Inicial</strong><br>
+            "Genera una imagen de un zorro hablando con una abuelita en los Andes, el zorro tiene una bolsa con pájaros."
+        </div>
+
+        <div class="comparacion">
+            <div class="comparacion-item error">
+                <h3>Resultado Inicial - Error Detectado</h3>
+                <img src="img/error_ia.png" alt="Error: IA generó contexto europeo moderno" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+
+                <p><strong>Problema detectado:</strong> La IA generó una escena con contexto europeo moderno: la abuelita viste suéter y bufanda (ropa occidental), está sentada en un banco de parque con bosque europeo de fondo, y el zorro lleva una mochila tipo bolso moderno.</p>
+                <p><strong>Inconsistencias:</strong></p>
+                <ul>
+                    <li>Vestimenta: Ropa europea moderna en lugar de pollera y aguayo andino</li>
+                    <li>Escenario: Bosque europeo con casa de campo en lugar de cerros áridos de Oruro</li>
+                    <li>Objeto: Mochila/bolso moderno en lugar de bolsa de tela rústica (aguayo)</li>
+                    <li>Ambiente: Rompe completamente el contexto cultural del relato de Turco, Oruro</li>
+                </ul>
+            </div>
+            
+            <div class="comparacion-item mejorado">
+                <h3>Corrección del Prompt</h3>
+                <div class="prompt-box" style="margin-top: 1rem;">
+                    "Genera una ilustración estilo acuarela andina. Una mujer anciana boliviana con pollera, mantón y aguayo, pastoreando ovejas en los cerros áridos de Oruro. Un zorro andino pequeño (Atoc) le entrega una bolsa de tela rústica (aguayo doblado). Ambiente nostálgico, colores tierra, iluminación de atardecer.<br><br>
+                    <strong>RESTRICCIONES ESTRICTAS:</strong><br>
+                    - CERO tecnología moderna<br>
+                    - CERO plástico<br>
+                    - Vestimenta tradicional aymara<br>
+                    - Paisaje árido del altiplano boliviano"
+                </div>
+                
+                <img src="img/mejorado_ia.png" alt="Resultado mejorado con contexto andino correcto" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem; border-left-color: #28a745;">
+            <h3>Resultado Mejorado</h3>
+            <p>La nueva imagen generada muestra:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li>Abuelita con pollera y aguayo tradicionales</li>
+                <li>Paisaje árido de los cerros de Oruro</li>
+                <li>Zorro andino pequeño con orejas grandes</li>
+                <li>Bolsa de tela rústica</li>
+                <li>Paleta de colores tierra y atardecer</li>
+                <li>Sin elementos tecnológicos modernos</li>
+            </ul>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Herramientas de IA Utilizadas</h3>
+        <div class="cards-container">
+            <div class="card">
+                <h3>Generación de Imágenes</h3>
+                <p><strong>Herramienta:</strong> Bing Image Creator / DALL-E 3</p>
+                <p><strong>Uso:</strong> Storyboard, ilustraciones del relato, elementos visuales</p>
+            </div>
+            <div class="card">
+                <h3>Animación de Video</h3>
+                <p><strong>Herramienta:</strong> Pika Labs</p>
+                <p><strong>Uso:</strong> Animación de las 8 escenas del storyboard</p>
+            </div>
+            <div class="card">
+                <h3>Voz en Off</h3>
+                <p><strong>Herramienta:</strong> TTSMaker</p>
+                <p><strong>Uso:</strong> Narración del video con voz natural en español</p>
+            </div>
+            <div class="card">
+                <h3>Edición de Video</h3>
+                <p><strong>Herramienta:</strong> CapCut</p>
+                <p><strong>Uso:</strong> Montaje, subtítulos automáticos, transiciones</p>
+            </div>
+        </div>
+    </section>
+
+        <h3 style="margin-top: 2rem;">Herramientas de IA Utilizadas</h3>
+        <div class="cards-container">
+            <div class="card">
+                <h3>Generación de Imágenes</h3>
+                <p><strong>Herramienta:</strong> Gemini (Google)</p>
+                <p><strong>Uso:</strong> Storyboard, ilustraciones del relato, elementos visuales</p>
+            </div>
+            <div class="card">
+                <h3>Animación de Video</h3>
+                <p><strong>Herramienta:</strong> Pika Labs</p>
+                <p><strong>Uso:</strong> Animación de las 8 escenas del storyboard</p>
+            </div>
+            <div class="card">
+                <h3>Voz en Off</h3>
+                <p><strong>Herramienta:</strong> TTSMaker</p>
+                <p><strong>Uso:</strong> Narración del video con voz natural en español</p>
+            </div>
+            <div class="card">
+                <h3>Edición de Video</h3>
+                <p><strong>Herramienta:</strong> CapCut</p>
+                <p><strong>Uso:</strong> Montaje, transiciones</p>
+            </div>
+            <div class="card">
+                <h3>Diagramas</h3>
+                <p><strong>Herramienta:</strong> Mermaid</p>
+                <p><strong>Uso:</strong> Diagrama de flujo del proceso de intercambio</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="creditos">
+        <h3>Créditos del Proyecto</h3>
+        <div class="creditos">
+            <p><strong>Relato Original:</strong> "De cómo el zorro aprendió a comer ovejas"</p>
+            <p><strong>Narradora:</strong> María Josefa Loza, 90 años</p>
+            <p><strong>Lugar y Fecha:</strong> Oruro, Turco, septiembre de 2001</p>
+            <p style="margin-top: 1.5rem;"><strong>Estudiante:</strong> Aylin Giovanna Tancara Flores</p>
+            <p><strong>Mención:</strong> Ingeniería de Sistemas</p>
+            <p><strong>Asignatura:</strong> Taller de Proyectos - Carrera de Informática</p>
+            <p style="margin-top: 1.5rem;"><strong>Herramientas Utilizadas:</strong></p>
+            <p>Gemini (Generación de imágenes) | TTSMaker (Voz en off) | CapCut (Edición de video) | Mermaid (Diagramas de flujo) | VSCode (Desarrollo web)</p>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;"><em>"Primero comprendemos y respetamos el relato. Después identificamos el problema. Finalmente preguntamos: ¿cómo lo abordaría hoy nuestra especialidad?"</em></p>
+        </div>
+        <p style="margin-top: 2rem; color: var(--dorado);">
+            © 2026 - Desafío 1: Del Relato a una Experiencia Audiovisual y Digital
+        </p>
+    </footer>
+
+</body>
+</html>
